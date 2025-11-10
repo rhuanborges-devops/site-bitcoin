@@ -6,15 +6,10 @@ variables:
   DOCKER_DRIVER: overlay2
 
 stages:
-  - build
   - deploy
 
-build_site:
-  stage: build
-  script:
-    - docker build -t site-bitcoin .
 deploy_site:
   stage: deploy
   script:
-    - docker pull site-bitcoin
+    - docker build -t site-bitcoin .
     - docker run -d -p 8080:80 site-bitcoin
