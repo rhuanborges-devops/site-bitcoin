@@ -3,11 +3,11 @@ stages:
   - build
   - deploy
 
-build_job:
+build_site:
   stage: build
   script:
     - docker build -t Site-Bitcoin .
-deploy_job:
+deploy_site:
   stage: deploy
   script:
     - docker run -d -p 8080:80 Site-Bitcoin
