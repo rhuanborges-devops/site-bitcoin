@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin - Template Detalhado</title>
+  <meta name="description" content="Template detalhado para site sobre Bitcoin — inclui seções: preço, sobre, como funciona, carteira, segurança, roadmap, FAQ, blog e contato.">
+  <meta name="author" content="Rhuan Borges / Template">
+  <style>
+    /* --------------------------------------------------
+       RESET & BASIC
+       -------------------------------------------------- */
+    :root{
+      --bg:#0b1020;
+      --panel:#0f1724;
+      --accent:#f7931a; /* bitcoin orange */
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+      --glass-strong: rgba(255,255,255,0.06);
+      --success: #16a34a;
+      --danger: #ef4444;
+      --card-radius: 14px;
+      --max-width: 1200px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:linear-gradient(180deg,var(--bg) 0%, #071027 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 16px;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* Layout container */
+    .wrap{
+      max-width:var(--max-width);
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:28px;
+    }
+
+    /* --------------------------------------------------
+       HEADER / NAV
+       -------------------------------------------------- */
+    header.site-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px 22px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(8px) saturate(120%);
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px
+    }
+    .brand .logo{
+      width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#1f2937,#0f1724);box-shadow:0 6px 18px rgba(0,0,0,0.6) inset;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav.main-nav{display:flex;gap:12px;align-items:center}
+    nav.main-nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted);font-size:14px}
+    nav.main-nav a.cta{background:linear-gradient(90deg,var(--accent), #ffb86b);color:#0b1020}
+    nav.main-nav a:hover{color:var(--accent)}
+
+    /* --------------------------------------------------
+       HERO
+       -------------------------------------------------- */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:22px;
+      align-items:start;
+    }
+    .hero .copy{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px}
+    .hero h2{margin:0 0 10px;font-size:28px}
+    .hero p.lead{margin:0 0 18px;color:var(--muted);font-size:15px}
+
+    /* Price card */
+    .price-card{
+      padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.6);
+      display:flex;flex-direction:column;gap:14px
+    }
+    .ticker{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .price{font-size:28px;font-weight:700}
+    .price small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+    .delta{padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+    .delta.up{background:linear-gradient(90deg, rgba(22,163,74,0.12), rgba(22,163,74,0.06));color:var(--success);border:1px solid rgba(22,163,74,0.08)}
+    .delta.down{background:linear-gradient(90deg, rgba(239,68,68,0.08), rgba(239,68,68,0.04));color:var(--danger);border:1px solid rgba(239,68,68,0.07)}
+
+    .mini-metrics{display:flex;gap:10px;flex-wrap:wrap}
+    .metric{background:var(--glass);padding:10px 12px;border-radius:10px;font-size:13px;color:var(--muted);min-width:120px}
+
+    /* Chart placeholder */
+    .chart-box{height:180px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));display:grid;place-items:center;color:var(--muted);font-size:13px;border:1px dashed rgba(255,255,255,0.03)}
+
+    /* --------------------------------------------------
+       SECTIONS GRID
+       -------------------------------------------------- */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      padding:20px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.5);
+    }
+    .card h3{margin:0 0 10px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Feature list */
+    .feature{display:flex;gap:14px;align-items:flex-start}
+    .feature svg{width:44px;height:44px;flex-shrink:0}
+    .feature p{margin:0;font-size:14px}
+
+    /* How it works timeline */
+    .timeline{display:flex;flex-direction:column;gap:14px}
+    .timeline .step{display:flex;gap:12px;align-items:flex-start}
+    .timeline .dot{width:14px;height:14px;border-radius:50%;background:var(--glass);display:grid;place-items:center;font-size:10px}
+
+    /* Wallet cards */
+    .wallet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .wallet{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+
+    /* Roadmap */
+    .roadmap{display:flex;flex-direction:column;gap:12px}
+    .milestone{display:flex;justify-content:space-between;gap:10px;padding:10px;background:var(--glass);border-radius:10px}
+    .milestone .meta{color:var(--muted);font-size:13px}
+
+    /* Blog list */
+    .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .post{display:flex;gap:12px}
+    .post .thumb{width:120px;height:80px;border-radius:8px;background:linear-gradient(135deg,#0b1220,#142033)}
+
+    /* FAQ */
+    .faq{display:grid;gap:8px}
+    .faq details{background:var(--glass);padding:12px;border-radius:10px}
+    .faq summary{cursor:pointer;font-weight:700}
+
+    /* Footer */
+    footer.site-footer{padding:18px;border-radius:14px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(1,1fr)}
+      .posts{grid-template-columns:repeat(1,1fr)}
+      .wallet-grid{grid-template-columns:repeat(1,1fr)}
+    }
+
+    /* Little utility classes */
+    .flex{display:flex}
+    .center{display:grid;place-items:center}
+    .muted-sm{color:var(--muted);font-size:12px}
+    .btn{padding:10px 14px;border-radius:10px;font-weight:700}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.04)}
+
+    /* Large footer links */
+    .socials{display:flex;gap:8px}
+
+    /* Accessibility focus */
+    a:focus,button:focus,summary:focus{outline:3px solid rgba(247,147,26,0.18);outline-offset:2px}
+
+    /* Tiny animation */
+    .sparkle{animation:glow 2.6s ease-in-out infinite}
+    @keyframes glow{
+      0%{filter:drop-shadow(0 0 0 rgba(247,147,26,0.0))}
+      50%{filter:drop-shadow(0 8px 30px rgba(247,147,26,0.08))}
+      100%{filter:drop-shadow(0 0 0 rgba(247,147,26,0.0))}
+    }
+
+    /* Large codeblock style for technical docs */
+    pre.code-block{background:#071029;padding:16px;border-radius:12px;color:#cfe7ff;overflow:auto;font-family:var(--mono);font-size:13px}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- Inline SVG bitcoin mark -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#f7931a" />
+            <path d="M10 8h4.5c1.7 0 3 1 3 2.5S16.2 13 14.5 13H12v3" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Bitcoin Studio</h1>
+          <p>Template detalhado — educação e apresentação</p>
+        </div>
+      </div>
+      <nav class="main-nav" role="navigation" aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#carteiras">Carteiras</a>
+        <a href="#faq">FAQ</a>
+        <a class="cta" href="#contato">Entrar em contato</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Seção principal">
+      <div class="copy">
+        <h2>Bitcoin — Protocolo, valor e infra-mercado</h2>
+        <p class="lead">Template completo com layout profissional para apresentar Bitcoin, seus conceitos técnicos, guias de carteiras, roadmap, posts e perguntas frequentes. Ideal para landing page educacional, apresentação corporativa ou portfólio.</p>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#preco" style="background:linear-gradient(90deg,var(--accent), #ffb86b);color:#071026;border-radius:12px">Ver preço</a>
+          <a class="btn btn-outline" href="#como-funciona">Como funciona</a>
+          <a class="btn btn-outline" href="#carteiras">Guias de Carteira</a>
+        </div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <div class="card" style="display:flex;gap:12px;align-items:center">
+          <div style="flex:1">
+            <strong>O que está incluso</strong>
+            <p class="muted" style="margin:6px 0 0">Seções, demonstrações de código, mockup de API, placeholders para gráficos, FAQs, e componentes reutilizáveis.</p>
+          </div>
+          <div class="muted-sm">Versão: 1.0 • Local</div>
+        </div>
+      </div>
+
+      <aside class="price-card" id="preco">
+        <div class="ticker">
+          <div>
+            <div class="price">R$ <span id="price-value">--</span></div>
+            <small class="muted-sm">Preço estimado (mock) — atualizar com API para dados em tempo real</small>
+          </div>
+          <div style="text-align:right">
+            <div class="delta up" id="delta">+0.00%</div>
+            <div class="muted-sm" style="margin-top:6px">Última atualização: <span id="last-updated">--</span></div>
+          </div>
+        </div>
+
+        <div class="mini-metrics">
+          <div class="metric">Market Cap: <strong id="mcap">--</strong></div>
+          <div class="metric">24h Vol: <strong id="vol24">--</strong></div>
+          <div class="metric">Circulating: <strong id="circ">--</strong></div>
+        </div>
+
+        <div class="chart-box" aria-hidden="true">
+          <!-- small canvas chart -->
+          <canvas id="price-chart" width="420" height="140"></canvas>
+        </div>
+
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline" id="buy-mock">Comprar (mock)</button>
+          <button class="btn" id="alert-mock" style="background:rgba(247,147,26,0.08);border:1px solid rgba(247,147,26,0.12);color:var(--accent)">Criar alerta</button>
+        </div>
+
+      </aside>
+    </section>
+
+    <!-- THREE COLUMNS -->
+    <section class="grid-3" aria-label="Seções principais">
+      <article class="card">
+        <h3 id="sobre">Sobre o Bitcoin</h3>
+        <p class="muted">Bitcoin é uma moeda digital descentralizada, baseada em um livro-razão público chamado blockchain. Ela permite transferências ponto a ponto sem intermediários.</p>
+        <div style="margin-top:12px">
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20" stroke="#f7931a" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div>
+              <strong>Descentralização</strong>
+              <p class="muted">Sem autoridade central controlando a emissão ou confirmação de transações.</p>
+            </div>
+          </div>
+
+          <div class="feature" style="margin-top:10px">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#6ee7b7" stroke-width="1.6"/></svg>
+            <div>
+              <strong>Segurança</strong>
+              <p class="muted">Criptografia e prova de trabalho tornam alterações retroativas impraticáveis.</p>
+            </div>
+          </div>
+        </div>
+
+      </article>
+
+      <article class="card">
+        <h3 id="como-funciona">Como funciona</h3>
+        <div class="timeline">
+          <div class="step">
+            <div class="dot">1</div>
+            <div>
+              <strong>Transação</strong>
+              <p class="muted">Usuários assinam transações com chaves privadas e as enviam para a rede.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot">2</div>
+            <div>
+              <strong>Propagação</strong>
+              <p class="muted">Nodos espalham as transações e as agrupam em mempool.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot">3</div>
+            <div>
+              <strong>Mineração / Blocos</strong>
+              <p class="muted">Mineradores competem para encontrar um hash válido e adicionar o bloco à cadeia.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="card">
+        <h3 id="carteiras">Carteiras</h3>
+        <p class="muted">Visão geral de tipos de carteiras, com recomendações de uso e medidas de segurança.</p>
+        <div class="wallet-grid" style="margin-top:10px">
+          <div class="wallet">
+            <strong>Hardware</strong>
+            <p class="muted">Máxima segurança para armazenar chaves privadas offline.</p>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Ex: Trezor, Ledger</div>
+          </div>
+          <div class="wallet">
+            <strong>Mobile / Desktop</strong>
+            <p class="muted">Balancing convenience and security — ex: Electrum, BlueWallet.</p>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Backup: seed phrase</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ROADMAP + STATS -->
+    <section style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+      <div class="card">
+        <h3>Roadmap educacional</h3>
+        <p class="muted">Série de conteúdos e milestones para estudar e experimentar Bitcoin.</p>
+        <div class="roadmap" style="margin-top:12px">
+          <div class="milestone"><div><strong>Fundamentos</strong><div class="meta">Conceitos, história e funcionamento</div></div><div class="meta">Prazo: 2 semanas</div></div>
+          <div class="milestone"><div><strong>Carteiras e segurança</strong><div class="meta">Hands-on com carteira e backups</div></div><div class="meta">Prazo: 1 semana</div></div>
+          <div class="milestone"><div><strong>Node próprio</strong><div class="meta">Rodar um full node, sincronização</div></div><div class="meta">Prazo: 3 semanas</div></div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+        <h4>Indicadores técnicos</h4>
+        <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+          <div class="metric">TVL: <strong id="tvl">--</strong></div>
+          <div class="metric">Hashrate: <strong id="hash">--</strong></div>
+          <div class="metric">Dificuldade: <strong id="difficulty">--</strong></div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h4>Resumo rápido</h4>
+        <dl style="margin:8px 0 0;color:var(--muted);font-size:14px">
+          <dt style="font-weight:700">Ticker</dt><dd>BTC</dd>
+          <dt style="font-weight:700">Algoritmo</dt><dd>SHA-256 (Proof of Work)</dd>
+          <dt style="font-weight:700">Fornecimento máximo</dt><dd>21.000.000 BTC</dd>
+          <dt style="font-weight:700">Bloco-genesis</dt><dd>3 January 2009</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- BLOG & POSTS -->
+    <section>
+      <h3>Últimos posts</h3>
+      <div class="posts" style="margin-top:10px">
+        <article class="post card">
+          <div class="thumb"></div>
+          <div>
+            <h4 style="margin:0 0 6px">Como configurar um node Bitcoin</h4>
+            <p class="muted">Passo-a-passo com checkpoints para sincronização e configurações de segurança.</p>
+            <div style="margin-top:8px" class="muted-sm">Leitura: 8 min • 16 out 2025</div>
+          </div>
+        </article>
+
+        <article class="post card">
+          <div class="thumb"></div>
+          <div>
+            <h4 style="margin:0 0 6px">Boas práticas para guardar suas seeds</h4>
+            <p class="muted">Métodos físicos e digitais para reduzir risco de perda.</p>
+            <div style="margin-top:8px" class="muted-sm">Leitura: 5 min • 10 out 2025</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <h3 id="faq">FAQ</h3>
+      <div class="faq" style="margin-top:10px">
+        <details>
+          <summary>Como compro Bitcoin?</summary>
+          <div class="muted">Você pode comprar em exchanges, P2P ou via caixas automáticos. Verifique taxa, liquidez e regras de KYC da plataforma.</div>
+        </details>
+        <details>
+          <summary>O Bitcoin é anônimo?</summary>
+          <div class="muted">Não totalmente — é pseudônimo. Transações públicas no blockchain podem ser analisadas e correlacionadas.</div>
+        </details>
+        <details>
+          <summary>Como armazenar com segurança?</summary>
+          <div class="muted">Use carteiras de hardware para grandes quantias, mantenha backups do seed em lugares físicos e seguros.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SNIPPETS -->
+    <section>
+      <h3>Snippets técnicos</h3>
+      <p class="muted">Blocos de código e comandos úteis para administradores e entusiastas.</p>
+      <pre class="code-block"># Exemplo: verificar versão do Bitcoin Core
+$ bitcoind --version
+
+# Exemplo: iniciar bitcoind com diretório de dados customizado
+$ bitcoind -datadir=/var/lib/bitcoin -daemon
+
+# Exemplo: criar uma carteira (bitcoin-cli)
+$ bitcoin-cli createwallet "minha_carteira" true
+</pre>
+    </section>
+
+    <!-- CONTACT / SIGNUP -->
+    <section class="card" id="contato">
+      <h3>Entre em contato / Inscreva-se</h3>
+      <p class="muted">Deixe seu e-mail para receber atualizações e conteúdo técnico.</p>
+      <form id="signup-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <input type="email" name="email" placeholder="seu@exemplo.com" required style="flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+        <button type="submit" class="btn" style="background:linear-gradient(90deg,var(--accent), #ffb86b);color:#071026">Inscrever</button>
+      </form>
+      <div style="margin-top:10px;font-size:13px;color:var(--muted)">Prometemos não enviar spam. Exemplo de política de privacidade pode ser anexado aqui.</div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div>
+        <strong>Bitcoin Studio</strong>
+        <div class="muted-sm">Template — uso educacional</div>
+      </div>
+      <div class="socials">
+        <a href="#" aria-label="twitter">Twitter</a>
+        <a href="#" aria-label="github">GitHub</a>
+        <a href="#" aria-label="telegram">Telegram</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Mock price generator and tiny canvas chart drawer
+    (function(){
+      const priceEl = document.getElementById('price-value');
+      const deltaEl = document.getElementById('delta');
+      const updatedEl = document.getElementById('last-updated');
+      const ctx = document.getElementById('price-chart').getContext('2d');
+
+      // generate mock data
+      function genData(n=40){
+        let base = 150000; // R$ base mock
+        const arr = [];
+        for(let i=0;i<n;i++){
+          base = base * (1 + (Math.random()-0.48)/200);
+          arr.push(Math.round(base));
+        }
+        return arr;
+      }
+
+      let data = genData(80);
+
+      function drawChart(data){
+        const c = ctx.canvas;
+        ctx.clearRect(0,0,c.width,c.height);
+        // background grid
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+        for(let y=0;y<5;y++){
+          const yy = (c.height/4)*y + 10;
+          ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(c.width,yy);ctx.stroke();
+        }
+        // line
+        ctx.beginPath();
+        const min = Math.min(...data);
+        const max = Math.max(...data);
+        data.forEach((v,i)=>{
+          const x = (i/(data.length-1))*(c.width-20)+10;
+          const y = c.height - ((v-min)/(max-min))*(c.height-20) -10;
+          if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        });
+        ctx.strokeStyle = 'rgba(247,147,26,0.95)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      function refreshUI(){
+        const last = data[data.length-1];
+        const prev = data[data.length-2]||last;
+        const delta = (((last - prev)/prev)*100).toFixed(2);
+        priceEl.textContent = new Intl.NumberFormat('pt-BR').format(last);
+        deltaEl.textContent = (delta>=0?'+':'') + delta + '%';
+        deltaEl.classList.toggle('up', Number(delta)>=0);
+        deltaEl.classList.toggle('down', Number(delta)<0);
+        updatedEl.textContent = new Date().toLocaleString('pt-BR');
+        document.getElementById('mcap').textContent = '—';
+        document.getElementById('vol24').textContent = '—';
+        drawChart(data.slice(-40));
+      }
+
+      // initial
+      refreshUI();
+
+      // mock updates
+      setInterval(()=>{
+        // push new data
+        const last = data[data.length-1];
+        const next = Math.round(last * (1 + (Math.random()-0.5)/200));
+        data.push(next);
+        if(data.length>200) data.shift();
+        refreshUI();
+      }, 4000);
+
+      // form submit
+      document.getElementById('signup-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        const email = e.target.email.value;
+        if(!email) return;
+        alert('Obrigado! ' + email + ' será inscrito (mock).');
+        e.target.reset();
+      });
+
+      // mock actions
+      document.getElementById('buy-mock').addEventListener('click', ()=>alert('Compra mock iniciada — implementação real necessita integração com exchange.'));
+      document.getElementById('alert-mock').addEventListener('click', ()=>alert('Alerta criado (mock).'));
+
+      // Accessibility: enable keyboard toggle for details elements
+      document.querySelectorAll('details').forEach(d=>{
+        d.addEventListener('keypress', (e)=>{ if(e.key==='Enter' || e.key===' ') d.open = !d.open; });
+      });
+
+    })();
+  </script>
+</body>
+</html>
