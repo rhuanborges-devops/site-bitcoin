@@ -16,4 +16,5 @@ build_site:
 deploy_site:
   stage: deploy
   script:
+    - docker pull site-bitcoin
     - docker run -d -p 8080:80 site-bitcoin
